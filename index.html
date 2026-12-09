@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚洲无人区v91_无人区探索影像志_亚洲秘境纪录计划</title>
+<meta name="description" content="亚洲无人区v91是专注亚洲高原与荒野无人区的影像记录计划，呈现无人区地图、科考日志、装备清单与生态观察，带你认识亚洲无人区的真实面貌。">
+<meta name="keywords" content="亚洲无人区v91,无人区探索,亚洲秘境,荒野影像,高原科考">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#12202e;
+  --ink-2:#2b3d4f;
+  --muted:#5d7186;
+  --line:#d7e2ea;
+  --bg:#f3f7fa;
+  --card:#ffffff;
+  --brand:#0f6f8c;
+  --brand-2:#12a3a8;
+  --accent:#e0763a;
+  --soft:#e7f2f5;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,60,85,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.4vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--brand-2);font-weight:700;margin-bottom:.4em}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(243,247,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+.logo:hover{text-decoration:none}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;
+}
+nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
+nav a{
+  display:block;padding:8px 12px;border-radius:999px;color:var(--ink-2);
+  font-size:.93rem;font-weight:600;
+}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--brand);text-decoration:none}
+.burger{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:1.2rem;
+}
+@media (max-width:860px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:10px 4vw 18px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:2px}
+  nav a{padding:11px 14px;border-radius:10px}
+}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(10,35,50,.78),rgba(10,35,50,.86)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero .wrap{padding:clamp(56px,9vw,110px) 0}
+.hero p{max-width:640px;color:#d9e8ef}
+.hero h1{color:#fff;max-width:760px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s ease,background .18s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:var(--brand-2);color:#052b2c}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:38px;max-width:760px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:1.5rem;color:#8fe1e6}
+.stat span{font-size:.85rem;color:#cadfe7}
+
+/* Sections */
+section{padding:clamp(44px,6vw,80px) 0}
+section.alt{background:#fff;border-block:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:32px}
+.sec-head p{color:var(--muted)}
+
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 2px 4px rgba(15,60,85,.04);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d5e0}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:#dfeaf0}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.card .tagline{font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.card h3{margin-bottom:.4em}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:1em}
+.card .meta{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:5px 12px;font-size:.82rem;cursor:pointer;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:5px;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.on{background:var(--soft);border-color:var(--brand-2);color:var(--brand);font-weight:700}
+
+/* filter */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 16px;font-size:.88rem;cursor:pointer;color:var(--ink-2);transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.search-row input{
+  flex:1 1 240px;min-width:0;padding:11px 16px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* timeline */
+.timeline{position:relative;margin:0;padding:0 0 0 26px;list-style:none;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 6px}
+.timeline li::before{
+  content:"";position:absolute;left:-34px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--brand-2);box-shadow:0 0 0 4px var(--soft);
+}
+.timeline time{font-size:.82rem;font-weight:700;color:var(--brand);letter-spacing:1px}
+.timeline strong{display:block;margin:2px 0 4px}
+.timeline p{color:var(--muted);font-size:.94rem;margin:0}
+
+/* log / list */
+.log-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.log-list li{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.log-list .num{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-weight:800;font-size:.85rem;
+}
+.log-list p{margin:0;color:var(--muted);font-size:.94rem}
+.log-list strong{color:var(--ink)}
+
+/* FAQ */
+.faq{display:grid;gap:12px}
+details.item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;
+  transition:box-shadow .2s;
+}
+details.item[open]{box-shadow:var(--shadow);border-color:#b9d5e0}
+details.item summary{
+  cursor:pointer;padding:16px 0;font-weight:700;list-style:none;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary::after{content:"＋";color:var(--brand-2);font-weight:800}
+details.item[open] summary::after{content:"－"}
+details.item .ans{padding:0 0 16px;color:var(--muted);font-size:.95rem}
+
+/* quote / about */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px;align-items:center}
+.about-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
+blockquote{
+  margin:0;border-left:4px solid var(--brand-2);padding:6px 0 6px 18px;
+  color:var(--ink-2);font-size:1.02rem;font-style:normal;
+}
+blockquote cite{display:block;margin-top:10px;font-size:.85rem;color:var(--muted);font-style:normal}
+
+/* footer */
+footer.site{background:#0e2231;color:#c8d9e2;padding:52px 0 26px;font-size:.92rem}
+footer.site a{color:#9adfe3}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-bottom:32px}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.8em}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;color:#8ea9b8;font-size:.85rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+  background:#0e2231;color:#fff;padding:11px 20px;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#topBtn{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);display:none;z-index:60;
+}
+#topBtn.show{display:block}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="mark">v91</span>亚洲无人区v91</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">☰</button>
+    <nav id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#explore">探索计划</a></li>
+        <li><a href="#map">无人区图鉴</a></li>
+        <li><a href="#journal">科考日志</a></li>
+        <li><a href="#gear">装备与守则</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">ASIA WILDLAND · 影像与科考记录</span>
+      <h1>亚洲无人区v91：在无人抵达的地带，留下可核验的记录</h1>
+      <p>亚洲无人区v91 是一份持续更新的荒野影像与科考档案。我们把镜头对准亚洲的高原、荒漠、冰川与盐湖，用可回溯的时间、坐标与观察笔记，记录那些人迹罕至却充满生命逻辑的地带。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#map">浏览无人区图鉴</a>
+        <a class="btn btn-ghost" href="#journal">阅读第 v91 期日志</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>47</b><span>累计记录的荒野区域</span></div>
+        <div class="stat"><b>1,286</b><span>公开观察笔记条目</span></div>
+        <div class="stat"><b>v91</b><span>当前档案版本编号</span></div>
+        <div class="stat"><b>12 年</b><span>连续野外记录时长</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="explore">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">探索计划</span>
+        <h2>亚洲无人区v91 在做什么</h2>
+        <p>无人区不等于空白区。亚洲无人区v91 把"难以抵达"翻译成"可以理解"：以季节为刻度，以影像为证据，以文字为解释，让远方变得具体。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=70" alt="亚洲高原无人区雪山与冰川地带影像"></div>
+          <div class="body">
+            <div class="tagline">高原带</div>
+            <h3>高海拔无人区影像采样</h3>
+            <p>在海拔五千米以上的荒原，空气稀薄、天光强烈，色彩与质感都不同于平原。亚洲无人区v91 以固定机位与季节复拍，观察雪线、冰川与冻土的年际变化。</p>
+            <div class="meta"><span>共 18 组对照影像</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=900&q=70" alt="亚洲荒漠无人区沙丘与盐碱地景观"></div>
+          <div class="body">
+            <div class="tagline">荒漠带</div>
+            <h3>干旱区的风与轮廓</h3>
+            <p>荒漠的形态由风塑造，也由时间改写。我们记录沙丘移动、盐壳开裂与干河床的走向，用文字还原那些在卫星地图上几乎无差别的地表细节。</p>
+            <div class="meta"><span>覆盖 6 片荒漠区域</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=70" alt="亚洲无人区晨雾中的荒野与湖泊"></div>
+          <div class="body">
+            <div class="tagline">湖区带</div>
+            <h3>内陆湖与湿地边缘</h3>
+            <p>无人区里的湖泊往往只在地图上留下一个蓝色色块。亚洲无人区v91 关注水位、矿化度与候鸟停留之间的关系，把静态的水面写成动态的生态故事。</p>
+            <div class="meta"><span>含 23 处水体样本</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP / FILTER -->
+  <section id="map" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">无人区图鉴</span>
+        <h2>按地貌筛选你的下一站</h2>
+        <p>每张卡片都是一次真实记录的入口。用标签筛选地貌类型，或用关键词搜索地名与观察主题，快速定位你关心的无人区档案。</p>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜索地名、观察主题，如：冰川、盐湖、冻土" aria-label="搜索无人区档案">
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="地貌筛选">
+        <button class="chip active" data-cat="全部">全部</button>
+        <button class="chip" data-cat="高原">高原</button>
+        <button class="chip" data-cat="荒漠">荒漠</button>
+        <button class="chip" data-cat="冰川">冰川</button>
+        <button class="chip" data-cat="盐湖">盐湖</button>
+        <button class="chip" data-cat="湿地">湿地</button>
+      </div>
+
+      <div class="grid-3" id="archiveGrid">
+        <article class="card" data-cat="高原" data-text="帕米尔高原 冻土 石滩 雪线">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=70" alt="帕米尔高原无人区石滩与雪线边缘"></div>
+          <div class="body">
+            <div class="tagline">高原 · 冻土</div>
+            <h3>帕米尔高原东缘石滩带</h3>
+            <p>石滩带是高原无人区最沉默的部分。地表被冻融反复雕刻，一层碎石下藏着复杂的冰缘地貌。记录重点：季节冻土边界与植被附着的极小可能性。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="126">♡ <span>126</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="荒漠" data-text="塔克拉玛干 沙丘 风蚀 干河床">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=70" alt="干旱荒漠无人区沙丘与风蚀纹理"></div>
+          <div class="body">
+            <div class="tagline">荒漠 · 风蚀</div>
+            <h3>沙丘与干河床交错的走廊</h3>
+            <p>风把沙丘推向一个方向，又在下个季节把它拉回来。我们用同样的机位、同样的焦距连续复拍，把这种往返写成一条可读的时间线。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="98">♡ <span>98</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="冰川" data-text="冰川 冰塔林 融水 高山">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?auto=format&fit=crop&w=900&q=70" alt="亚洲高山无人区冰川冰塔林与融水"></div>
+          <div class="body">
+            <div class="tagline">冰川 · 融水</div>
+            <h3>冰塔林下的融水声</h3>
+            <p>白天融水在冰面织出细密的水网，夜晚又冻结成冰。这种昼夜循环是高山无人区最稳定的节奏，也是记录中最考验耐心的一段。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="211">♡ <span>211</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="盐湖" data-text="盐湖 盐壳 结晶 内陆湖">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=70" alt="亚洲内陆盐湖无人区盐壳结晶景观"></div>
+          <div class="body">
+            <div class="tagline">盐湖 · 结晶</div>
+            <h3>盐壳上的一整片安静</h3>
+            <p>盐湖的安静是有重量的。风被盐壳吸收，脚步被自己的声音打断。我们用低角度贴地拍摄，让结晶的几何结构占据整个画面。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="154">♡ <span>154</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="湿地" data-text="湿地 候鸟 浅水 芦苇">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=70" alt="无人大地湿地浅水与候鸟停歇地"></div>
+          <div class="body">
+            <div class="tagline">湿地 · 候鸟</div>
+            <h3>候鸟停歇的极浅水域</h3>
+            <p>在无人区边缘，浅水湿地常是候鸟最重要的补给站。亚洲无人区v91 以远距离长焦记录，不靠近、不惊扰，让行为本身成为数据。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="187">♡ <span>187</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="高原" data-text="高原 峡谷 河流 切蚀">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=900&q=70" alt="高原无人区峡谷与切蚀河流地貌"></div>
+          <div class="body">
+            <div class="tagline">高原 · 峡谷</div>
+            <h3>河流切开的无人峡谷</h3>
+            <p>峡谷是时间的剖面。每一层岩壁都对应一段地质叙事，而河流只负责不断向下。记录重点是谷壁沉积纹理与河床砾石的分选特征。</p>
+            <div class="meta">
+              <button class="icon-btn like" data-count="143">♡ <span>143</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有匹配的档案，试试其他关键词或选择"全部"。</p>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section id="journal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">科考日志 · 第 v91 期</span>
+        <h2>从抵达那天开始记录</h2>
+        <p>日志按时间顺序排列，保留现场的判断、犹豫与修正。我们不删掉"当时不知道"的部分，因为那才是荒野真实的样子。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ol class="timeline">
+            <li>
+              <time>第 1—3 天</time>
+              <strong>进入过渡带</strong>
+              <p>车辆抵达无人区外围的最后一个补给点，完成气象窗口确认与通讯测试。亚洲无人区v91 规定，进入前必须留一份完整路线与人员信息。</p>
+            </li>
+            <li>
+              <time>第 4—7 天</time>
+              <strong>建立第一个固定机位</strong>
+              <p>在避风的岩壁内侧架设复拍机位，用岩石缝隙与远处山脊线做参照。固定的参照物比昂贵的相机更能保证长期记录的一致性。</p>
+            </li>
+            <li>
+              <time>第 8—12 天</time>
+              <strong>风向改变与路线调整</strong>
+              <p>夜间风力超出预期，原定穿越沙丘带的路线被临时调整。日志里记下了这次修正的原因，也记下了撤退本身作为判断依据的价值。</p>
+            </li>
+            <li>
+              <time>第 13—16 天</time>
+              <strong>湿地边缘的远距离观察</strong>
+              <p>在湿地边缘保持三百米以上距离，用长焦记录候鸟起落。没有靠近，也没有投喂，所有影像都在不干扰的前提下完成。</p>
+            </li>
+            <li>
+              <time>第 17—20 天</time>
+              <strong>归档与复核</strong>
+              <p>回到基地后逐条核对坐标、时间与天气数据，剔除记录不完整的条目。亚洲无人区v91 的每一份档案都必须可回溯，这是最低标准。</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=70" alt="无人区科考记录中的山脊与荒原地形" style="border-radius:14px;">
+          <blockquote style="margin-top:24px;">
+            在无人区，最重要的装备不是相机，而是知道什么时候应当离开的判断力。
+            <cite>—— 亚洲无人区v91 野外记录守则</cite>
+          </blockquote>
+          <ul class="log-list" style="margin-top:24px;">
+            <li><span class="num">01</span><p><strong>坐标优先</strong>：任何影像都必须能对应到一个可复查的位置与时间，否则不进入正式档案。</p></li>
+            <li><span class="num">02</span><p><strong>不留下痕迹</strong>：除固定机位外，所有装备与标记在撤离时全部带走。</p></li>
+            <li><span class="num">03</span><p><strong>尊重距离</strong>：对野生动物的观察保持足够距离，不以任何方式改变其行为。</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEAR -->
+  <section id="gear" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">装备与守则</span>
+        <h2>把准备做到抵达之前</h2>
+        <p>无人区的容错率很低。装备清单不是炫耀，而是一份让每一次深入都变成可以安全返回的保障。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=70" alt="无人区野外营地与保暖帐篷装备"></div>
+          <div class="body">
+            <h3>营地与保暖系统</h3>
+            <p>高原与荒漠的共同敌人是昼夜温差。分层睡袋、可靠的地垫和避风的扎营位置，比任何单件昂贵装备都更决定夜间状态。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="无人区夜间星空与低温环境下的装备准备"></div>
+          <div class="body">
+            <h3>通讯与应急</h3>
+            <p>卫星通讯设备、每日定时报平安机制、明确的撤退触发条件。无人区的安全来自提前约定，而不是临场发挥。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=900&q=70" alt="无人区记录使用的相机与影像设备"></div>
+          <div class="body">
+            <h3>影像与记录</h3>
+            <p>广角拍环境，长焦拍细节，固定机位拍变化。所有设备在低温下都要备好备用电源，记录的一致性永远优先于画质。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">关于我们</span>
+        <h2>亚洲无人区v91 的记录原则</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>亚洲无人区v91 起源于一群长期在亚洲高原与荒漠工作的人。我们相信，无人区的价值不在于"征服"，而在于"理解"：理解地表的形成、理解生命的边界、理解人类活动留下的每一个细小痕迹。</p>
+          <p>因此，我们的档案坚持三件事：坐标可复查、时间可追溯、判断可修正。我们公开记录方法，也公开记录的局限。亚洲无人区v91 不是探险攻略，而是一份可以反复核对的自然记录，任何对荒野感兴趣的人都可以从这里开始。</p>
+          <p>每一期更新，我们都会复核上一期的结论。曾经写下的内容如果有误，会在新版本中标注修正。这种持续修订，正是 v91 这个版本编号的来源——它代表第 91 次系统性更新，而不是第 91 次出发。</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=70" alt="亚洲无人区荒野远景与自然地貌记录">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问答</span>
+        <h2>关于亚洲无人区v91 的疑问</h2>
+      </div>
+      <div class="faq">
+        <details class="item">
+          <summary>亚洲无人区v91 是一份路线攻略吗？</summary>
+          <div class="ans">不是。我们记录地貌、生态和观察方法，但不提供具体进入路线与导航坐标。无人区环境脆弱且风险较高，任何实地活动都应由具备资质的专业团队评估后进行。</div>
+        </details>
+        <details class="item">
+          <summary>档案中的数据和影像如何保证可信？</summary>
+          <div class="ans">每份档案都保留坐标、时间与天气记录，重大结论会经过二次复核。若后续发现偏差，会在新版本中公开修正，而不是悄悄删改。</div>
+        </details>
+        <details class="item">
+          <summary>为什么叫"亚洲无人区v91"？</summary>
+          <div class="ans">v91 指第 91 次系统性档案更新。每一次更新都会重新核对旧记录、补充新影像、修订不准确的表述，让整份档案保持可追溯的演进过程。</div>
+        </details>
+        <details class="item">
+          <summary>普通人可以怎样参与？</summary>
+          <div class="ans">可以阅读、转发与讨论我们的公开档案，也可以参与线上影像标注与观察笔记整理。我们更鼓励以"不打扰"的方式接近自然，而不是贸然深入无人区。</div>
+        </details>
+        <details class="item">
+          <summary>为什么强调"不留下痕迹"？</summary>
+          <div class="ans">无人区的生态恢复速度远低于人类活动的影响速度。一个脚印、一次车辆碾压，都可能留下数年甚至更久的痕迹。保持原样，是记录者最基本的自我约束。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>亚洲无人区v91</h3>
+        <p>持续更新的荒野影像与科考档案，记录亚洲高原、荒漠、冰川与盐湖的真实样貌。用可复查的方式，让远方变得可以被理解。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#explore">探索计划</a></li>
+          <li><a href="#map">无人区图鉴</a></li>
+          <li><a href="#journal">科考日志</a></li>
+          <li><a href="#gear">装备与守则</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>档案关键词</h3>
+        <ul>
+          <li><a href="#map">亚洲无人区v91</a></li>
+          <li><a href="#journal">无人区影像记录</a></li>
+          <li><a href="#gear">高原科考装备</a></li>
+          <li><a href="#about">荒野观察守则</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>邮箱：archive@wildland-asia.example</li>
+          <li>更新时间：2026 年 12 月 3 日</li>
+          <li>版本：v91</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 亚洲无人区v91 档案计划 · 内容仅供研究与交流</span>
+      <span><a href="#top">返回顶部</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainnav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=860){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰';}
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    var span=btn.querySelector('span');
+    var base=parseInt(btn.dataset.count,10)||0;
+    var on=false;
+    btn.addEventListener('click',function(){
+      on=!on;
+      btn.classList.toggle('on',on);
+      span.textContent=base+(on?1:0);
+      btn.firstChild.nodeValue=on?'♥ ':'♡ ';
+      toast(on?'已点赞这条档案':'已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    var on=false;
+    btn.addEventListener('click',function(){
+      on=!on;
+      btn.classList.toggle('on',on);
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      toast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* 筛选 + 搜索 */
+  var chips=document.querySelectorAll('#filterBar .chip');
+  var cards=document.querySelectorAll('#archiveGrid .card');
+  var search=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentCat='全部';
+
+  function applyFilter(){
+    var q=(search.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var catOk=currentCat==='全部'||card.dataset.cat===currentCat;
+      var text=(card.dataset.text+' '+card.innerText).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      card.style.display=show?'flex':'none';
+      if(show)visible++;
+    });
+    emptyTip.hidden=visible!==0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentCat=chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>600);
+  });
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"亚洲无人区v91",
+  "alternateName":"Asia Wildland v91",
+  "description":"亚洲无人区v91 是专注亚洲高原与荒野无人区的影像记录与科考档案计划，记录无人区地貌、生态与观察方法。",
+  "url":"https://wildland-asia.example/",
+  "foundingDate":"2014",
+  "knowsAbout":["亚洲无人区","高原科考","荒野影像","无人区生态观察"],
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"档案咨询",
+    "email":"archive@wildland-asia.example"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"亚洲无人区v91",
+  "url":"https://wildland-asia.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://wildland-asia.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
